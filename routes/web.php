@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Homepage\HomeController;
 use App\Http\Controllers\Dashboard\CompanyController;
 use App\Http\Controllers\Dashboard\ProfileController;
 use App\Http\Controllers\Dashboard\LowonganController;
@@ -21,13 +22,14 @@ Route::middleware('guest')->group(function () {
     ]);
 });
 
+Route::get('/home', [HomeController::class, 'index'])->name('beranda');
+
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
 
     Route::resource('/dashboard/lowongan', LowonganController::class);
     Route::resource('/dashboard/profile', ProfileController::class);
     Route::resource('/dashboard/company', CompanyController::class);
-    //index show create store edit update destroy
 
     // Logout
     Route::post('/logout', [LogoutController::class, 'destroy'])->name('logout');
